@@ -56,7 +56,8 @@ export default async function handler(req, res) {
       const q = Math.floor(Number(it?.q));
       const c = CATS.includes(it?.c) ? it.c : 'Mercearia';
       if (!n || !Number.isFinite(p) || p < 0 || p > 100000 || !Number.isFinite(q) || q < 1 || q > 100000) continue;
-      itens.push({ n, p, q, c });
+      const b = String(it?.b || '').split(/\s+/).map((x) => x.replace(/\D/g, '').replace(/^0+/, '')).filter((x) => x.length >= 6 && x.length <= 14).slice(0, 5).join(' ');
+      itens.push(b ? { n, p, q, c, b } : { n, p, q, c });
     }
     if (!itens.length) return res.status(400).json({ erro: 'Nenhum produto válido na planilha.' });
     const atualizado = new Date().toISOString();

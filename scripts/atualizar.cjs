@@ -32,16 +32,19 @@ const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, 
 const hi = rows.findIndex((r) => r.some((c) => norm(c) === 'nome') && r.some((c) => norm(c).startsWith('qtd. atual')));
 if (hi < 0) { console.error('ERRO: planilha sem as colunas Nome e Qtd. Atual'); process.exit(1); }
 const h = rows[hi].map(norm);
-const iN = h.indexOf('nome'), iQ = h.findIndex((c) => c.startsWith('qtd. atual')), iP = h.findIndex((c) => c.startsWith('preco'));
+const iN = h.indexOf('nome'), iQ = h.findIndex((c) => c.startsWith('qtd. atual')), iP = h.findIndex((c) => c.startsWith('preco')), iB = h.findIndex((c) => c.startsWith('codigo'));
 if (iP < 0) { console.error('ERRO: planilha sem coluna de preco'); process.exit(1); }
 const num = (v) => typeof v === 'number' ? v : Number(String(v).replace(/[^\d,.-]/g, '').replace(',', '.'));
-const vistos = new Set(), itens = [];
+const vistos = new Map(), itens = [];
+const cod = (v) => { const d = String(v ?? '').replace(/\D/g, '').replace(/^0+/, ''); return d.length >= 6 && d.length <= 14 ? d : ''; };
 for (const r of rows.slice(hi + 1)) {
   const nome = String(r[iN] || '').trim(), q = Math.floor(num(r[iQ])), p = num(r[iP]);
   if (!nome || !(q > 0) || !Number.isFinite(p) || p < 0) continue;
-  const n = tidy(nome), k = norm(n); if (vistos.has(k)) continue; vistos.add(k);
+  const n = tidy(nome), k = norm(n), b = iB >= 0 ? cod(r[iB]) : '';
+  if (vistos.has(k)) { const o = vistos.get(k); if (b && !(o.b || '').split(' ').includes(b)) o.b = o.b ? o.b + ' ' + b : b; continue; }
   let c = catDe.get(k); if (!c) c = (RULES.find(([, rx]) => rx.test(norm(nome))) || ['Mercearia'])[0];
-  itens.push({ n, p: Math.round(p * 100) / 100, q, c });
+  const it = { n, p: Math.round(p * 100) / 100, q, c }; if (b) it.b = b;
+  vistos.set(k, it); itens.push(it);
 }
 if (itens.length < 50) { console.error('ERRO: so ' + itens.length + ' produtos com estoque; planilha suspeita, nada alterado'); process.exit(1); }
 itens.sort((a, b) => norm(a.n).localeCompare(norm(b.n)));

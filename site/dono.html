@@ -311,18 +311,21 @@ $('arquivo').addEventListener('change', async (e) => {
     const hi = rows.findIndex((r) => r.some((c) => norm(c) === 'nome') && r.some((c) => norm(c).startsWith('qtd. atual') || norm(c) === 'qtd atual'));
     if (hi < 0) throw new Error('Não achei as colunas "Nome" e "Qtd. Atual". Confira se é a planilha de produtos do sistema.');
     const h = rows[hi].map(norm);
-    const iN = h.indexOf('nome'), iQ = h.findIndex((c) => c.startsWith('qtd. atual') || c === 'qtd atual'), iP = h.findIndex((c) => c.startsWith('preco'));
+    const iN = h.indexOf('nome'), iQ = h.findIndex((c) => c.startsWith('qtd. atual') || c === 'qtd atual'), iP = h.findIndex((c) => c.startsWith('preco')), iB = h.findIndex((c) => c.startsWith('codigo'));
     if (iP < 0) throw new Error('Não achei a coluna de preço.');
     const catDe = new Map(atual.map((it) => [norm(it.n), it.c]));
     const num = (v) => typeof v === 'number' ? v : Number(String(v).replace(/[^\d,.-]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.'));
-    const vistos = new Set(); const itens = [];
+    const vistos = new Map(); const itens = [];
+    const cod = (v) => { const d = String(v ?? '').replace(/\D/g, '').replace(/^0+/, ''); return d.length >= 6 && d.length <= 14 ? d : ''; };
     for (const r of rows.slice(hi + 1)) {
       const nome = String(r[iN] || '').trim(); const q = Math.floor(num(r[iQ])); const p = num(r[iP]);
       if (!nome || !(q > 0) || !Number.isFinite(p)) continue;
-      const n = tidy(nome); const k = norm(n); if (vistos.has(k)) continue; vistos.add(k);
+      const n = tidy(nome); const k = norm(n); const b = iB >= 0 ? cod(r[iB]) : '';
+      if (vistos.has(k)) { const o = vistos.get(k); if (b && !(o.b || '').split(' ').includes(b)) o.b = o.b ? o.b + ' ' + b : b; continue; }
       let c = catDe.get(k);
       if (!c) { const kk = norm(nome); c = (RULES.find(([, rx]) => rx.test(kk)) || ['Mercearia'])[0]; }
-      itens.push({ n, p: Math.round(p * 100) / 100, q, c });
+      const it = { n, p: Math.round(p * 100) / 100, q, c }; if (b) it.b = b;
+      vistos.set(k, it); itens.push(it);
     }
     if (!itens.length) throw new Error('A planilha não tem nenhum produto com quantidade maior que zero.');
     itens.sort((a, b) => norm(a.n).localeCompare(norm(b.n)));

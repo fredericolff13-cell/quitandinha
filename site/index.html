@@ -89,12 +89,26 @@ h1 em{font-style:normal;color:var(--mostarda)}
 .chips button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:var(--creme)}
 .chips small{font-weight:600;opacity:.7;margin-left:5px}
 .count{font-size:14px;color:var(--suave);font-weight:600}
+#ler{flex:none;height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--verde);color:var(--creme);font-weight:700;font-size:15px;cursor:pointer}
+#ler svg{width:24px;height:24px;flex:none}
+#ler[hidden]{display:none}
+#scan{border:0;padding:0;margin:auto;width:min(100vw - 24px,480px);border-radius:24px;background:#12201a;color:#fff;overflow:hidden}
+#scan::backdrop{background:rgba(10,18,13,.8)}
+#scan .vw{position:relative;aspect-ratio:3/4;max-height:70vh;width:100%;background:#000}
+#scan video{width:100%;height:100%;object-fit:cover;display:block}
+#scan .mira{position:absolute;left:10%;right:10%;top:36%;height:28%;border:3px solid var(--mostarda);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
+#scan .mira::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:#ff5a3c;box-shadow:0 0 8px #ff5a3c}
+#scan .pe{padding:14px 16px 16px;display:grid;gap:10px}
+#scan-msg{margin:0;font-weight:600;color:var(--creme);min-height:1.5em}
+#scan-msg.err{color:#ffd27a}
+#scan-fechar{height:48px;border-radius:999px;border:0;background:var(--mostarda);color:var(--verde);font-weight:800;font-size:16px;cursor:pointer}
 </style>
 <div class="bar">
   <div class="in">
     <div class="row">
       <label for="q" style="position:absolute;left:-9999px">Buscar produto</label>
       <input id="q" type="search" placeholder="Buscar produto, marca ou tamanho…" autocomplete="off">
+      <button type="button" id="ler" hidden aria-label="Ler código de barras com a câmera"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>Ler código</button>
       <label for="ord" style="position:absolute;left:-9999px">Ordenar</label>
       <select id="ord"><option value="az">Nome (A–Z)</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="qtd">Mais em estoque</option></select>
     </div>
@@ -149,6 +163,14 @@ footer .in{max-width:1240px;margin:0 auto;padding:22px 16px 34px}
   </div>
 </section>
 
+<dialog id="scan" aria-labelledby="scan-msg">
+  <div class="vw"><video id="scan-v" playsinline muted></video><div class="mira"></div></div>
+  <div class="pe">
+    <p id="scan-msg" role="status">Abrindo a câmera…</p>
+    <button type="button" id="scan-fechar">Fechar</button>
+  </div>
+</dialog>
+
 <footer><div class="in">Minha Quitandinha CASOF. Dados do sistema da loja: preços e quantidades podem mudar a qualquer momento, confira na loja. As visitas e as buscas feitas aqui são contadas, sem identificar ninguém, para a loja saber o que os clientes procuram.</div></footer>
 
 <script src="items.js"></script>
@@ -175,6 +197,9 @@ const int = new Intl.NumberFormat('pt-BR');
 const esc = (s) => String(s).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = (s) => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 ITEMS.forEach((it)=>{it.k = norm(it.n + ' ' + it.c);});
+const soCod = (s) => String(s||'').replace(/\D/g,'').replace(/^0+/,'');
+const ehCod = (s) => /^\s*\d{6,14}\s*$/.test(String(s||''));
+const porCod = (s) => { const c = soCod(s); return ITEMS.filter((it)=>String(it.b||'').split(' ').includes(c)); };
 const P = window.PROMO;
 if (P && new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }) <= P.ate) {
   document.getElementById('promo-selo').textContent = P.selo;
@@ -192,6 +217,7 @@ $('total').textContent = int.format(ITEMS.length) + ' produtos';
 const counts = {}; ITEMS.forEach((it)=>{counts[it.c]=(counts[it.c]||0)+1;});
 $('chips').innerHTML = CATS.filter((c)=>c==='Todos'||counts[c]).map((c)=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}<small>${int.format(c==='Todos'?ITEMS.length:counts[c])}</small></button>`).join('');
 function list(){
+  if (ehCod($('q').value)) { const r = porCod($('q').value); if (r.length) return r; }
   const q = norm($('q').value).trim().split(/\s+/).filter(Boolean);
   let r = ITEMS.filter((it)=>(cat==='Todos'||it.c===cat) && q.every((w)=>it.k.includes(w)));
   const o = $('ord').value;
@@ -204,7 +230,9 @@ function draw(){
   const r = list();
   $('grid').innerHTML = r.map((it)=>`<article class="card"><h2>${esc(it.n)}</h2><span class="cat">${esc(it.c)}</span><div class="foot"><span class="price">${brl.format(it.p)}</span><span class="qty${it.q<=2?' low':''}">${it.q<=2?(it.q===1?'Última unidade':'Últimas '+it.q+' unidades'):int.format(it.q)+' em estoque'}</span></div></article>`).join('');
   $('empty').hidden = r.length>0;
-  if (!r.length && $('q').value.trim() && !$('pedido').dataset.typed) $('pedido').value = $('q').value.trim();
+  const cod = ehCod($('q').value);
+  $('empty').textContent = cod ? 'Esse código de barras não está no estoque agora (o produto pode ter acabado ou não ser vendido aqui). Se quiser, peça para a loja logo abaixo.' : 'Nenhum produto com esse nome no estoque agora. Se quiser, peça para a loja logo abaixo.';
+  if (!r.length && $('q').value.trim() && !$('pedido').dataset.typed) $('pedido').value = cod ? 'Código de barras ' + soCod($('q').value) : $('q').value.trim();
   $('count').textContent = r.length===ITEMS.length ? `Mostrando todos os ${int.format(r.length)} produtos` : `${int.format(r.length)} de ${int.format(ITEMS.length)} produtos`;
 }
 $('chips').addEventListener('click',(e)=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#chips button').forEach((x)=>x.setAttribute('aria-pressed',String(x.dataset.c===cat)));draw();});
@@ -214,7 +242,7 @@ function registrar(){
   const termo = $('q').value.trim().replace(/\s+/g,' ').toLowerCase();
   if (termo.length < 2 || norm(termo) === ultimo) return;
   ultimo = norm(termo);
-  const n = ITEMS.filter((it)=>norm(termo).split(' ').every((w)=>it.k.includes(w))).length;
+  const n = ehCod(termo) && porCod(termo).length ? porCod(termo).length : ITEMS.filter((it)=>norm(termo).split(' ').every((w)=>it.k.includes(w))).length;
   try { fetch('/api/buscas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({termo,resultados:n}),keepalive:true}).catch(()=>{}); } catch(e) {}
 }
 $('q').addEventListener('input',()=>{draw();clearTimeout(tBusca);tBusca=setTimeout(registrar,2000);});
@@ -222,6 +250,90 @@ $('q').addEventListener('keydown',(e)=>{if(e.key==='Enter'){registrar();$('q').b
 $('q').addEventListener('blur',registrar);
 $('ord').addEventListener('change',draw);
 draw();
+
+// Leitor de código de barras pela câmera
+const dlg = $('scan'), vid = $('scan-v'), smsg = $('scan-msg');
+let stream = null, timer = null, lendo = false;
+const FORMATOS = ['ean_13','ean_8','upc_a','upc_e','code_128'];
+function parar(){
+  lendo = false; clearTimeout(timer); timer = null;
+  if (stream) { stream.getTracks().forEach((t)=>t.stop()); stream = null; }
+  vid.srcObject = null;
+}
+function fechar(){ parar(); if (dlg.open) dlg.close(); }
+function achou(txt){
+  const c = soCod(txt); if (!lendo || c.length < 6) return;
+  lendo = false;
+  try { navigator.vibrate && navigator.vibrate(80); } catch(e) {}
+  fechar();
+  cat = 'Todos'; document.querySelectorAll('#chips button').forEach((x)=>x.setAttribute('aria-pressed',String(x.dataset.c===cat)));
+  $('q').value = c; if (!$('pedido').dataset.typed) $('pedido').value = ''; draw(); registrar();
+  $('grid').scrollIntoView({ block: 'start' });
+}
+function erroCam(e){
+  parar();
+  const n = e && e.name;
+  smsg.className = 'err';
+  smsg.textContent = n === 'NotAllowedError' || n === 'SecurityError' ? 'O navegador não deixou usar a câmera. Libere a câmera para este site nas configurações e tente de novo, ou digite os números do código na busca.'
+    : n === 'NotFoundError' || n === 'OverconstrainedError' ? 'Não achei uma câmera neste aparelho. Digite os números do código na busca.'
+    : 'Não consegui abrir o leitor agora. Digite os números do código na busca.';
+}
+function carregarZx(){
+  return window.ZXing ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+}
+// Devolve uma função que tenta ler um código no quadro atual do vídeo.
+async function leitor(){
+  if ('BarcodeDetector' in window) {
+    try {
+      const sup = await BarcodeDetector.getSupportedFormats();
+      if (FORMATOS.some((f)=>sup.includes(f))) {
+        const det = new BarcodeDetector({ formats: FORMATOS.filter((f)=>sup.includes(f)) });
+        return async () => { const r = await det.detect(vid); return r.length ? r[0].rawValue : null; };
+      }
+    } catch(e) {}
+  }
+  await carregarZx();
+  const Z = window.ZXing, H = new Map();
+  H.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E, Z.BarcodeFormat.CODE_128]);
+  H.set(Z.DecodeHintType.TRY_HARDER, true);
+  const rd = new Z.MultiFormatReader(); rd.setHints(H);
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  return async () => {
+    const w = vid.videoWidth, h = vid.videoHeight; if (!w || !h) return null;
+    const k = Math.min(1, 1000 / Math.max(w, h));
+    cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+    cx.drawImage(vid, 0, 0, cv.width, cv.height);
+    try { return rd.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv))), H).getText(); }
+    catch(e) { return null; }
+  };
+}
+async function abrir(){
+  smsg.className = ''; smsg.textContent = 'Abrindo a câmera…';
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open','');
+  lendo = true;
+  try {
+    const ler = await leitor();
+    if (!lendo) return;
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+    if (!lendo) return parar();
+    vid.srcObject = stream; await vid.play();
+    smsg.textContent = 'Aponte a câmera para o código de barras do produto.';
+    const passo = async () => {
+      if (!lendo) return;
+      let t = null; try { t = await ler(); } catch(e) {}
+      if (t) return achou(t);
+      if (lendo) timer = setTimeout(passo, 120);
+    };
+    passo();
+  } catch(e) { if (lendo) erroCam(e); }
+}
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  $('ler').hidden = false;
+  $('ler').addEventListener('click', abrir);
+  $('scan-fechar').addEventListener('click', fechar);
+  dlg.addEventListener('close', parar);
+  dlg.addEventListener('cancel', parar);
+}
 try { if (!sessionStorage.getItem('q-visita')) { sessionStorage.setItem('q-visita','1'); fetch('/api/acessos',{method:'POST',keepalive:true}).catch(()=>{}); } } catch(e) { fetch('/api/acessos',{method:'POST',keepalive:true}).catch(()=>{}); }
 
 $('pedido').addEventListener('input', () => { $('pedido').dataset.typed = $('pedido').value ? '1' : ''; });
