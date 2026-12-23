@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24412b">
+<title>Minha Quitandinha CASOF – produtos disponíveis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--verde:#24412b;--verde2:#2e5236;--creme:#f6e7b8;--creme2:#fbf5e4;--mostarda:#efb93c;--tinta:#1d2a20;--suave:#5b6b5e;--linha:#e7dbb4;--alerta:#b45309}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--creme2);color:var(--tinta);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--mostarda);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--verde);color:#fff;position:relative;padding-bottom:26px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:radial-gradient(circle at 50% 0,var(--creme) 0 17px,transparent 18px) 0 0/44px 26px repeat-x,radial-gradient(circle at 50% 0,var(--mostarda) 0 17px,transparent 18px) 22px 0/44px 26px repeat-x}
+.top .in{max-width:1240px;margin:0 auto;padding:22px 16px 26px;display:grid;gap:16px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{flex:none;width:58px;height:58px}
+.brand b{display:block;font:900 24px/1.05 Fraunces,Georgia,serif;color:var(--creme)}
+.brand span{display:block;font-size:13px;font-weight:600;color:var(--mostarda);margin-top:3px}
+h1{margin:0;font:900 clamp(30px,7vw,46px)/1.05 Fraunces,Georgia,serif;color:#fff}
+h1 em{font-style:normal;color:var(--mostarda)}
+.when{margin:0;color:#d9e3d4;font-size:14px;font-weight:500}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7ddc8f;margin-right:8px;vertical-align:middle}
+</style>
+<header class="top">
+  <div class="in">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2e5236"/><path d="M14 22 L22 12 H42 L50 22 Z" fill="#f6e7b8"/><path d="M14 22a6 6 0 0 0 12 0a6 6 0 0 0 12 0a6 6 0 0 0 12 0Z" fill="#f2d995"/><text x="32" y="50" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="900" font-size="22" fill="#efb93c">MQ</text></svg>
+      <div><b>Minha Quitandinha</b><span>CASOF · Vila Militar · Guaratinguetá/SP · aberto 24h</span></div>
+    </div>
+    <h1>O que tem na loja agora: <em id="total"></em></h1>
+    <p class="when"><span class="dot"></span><span id="quando">Estoque e preços do sistema da loja em 20/12/2026, às 18:11.</span></p>
+  </div>
+</header>
+
+<style>
+.promo{max-width:1240px;margin:18px auto 0;padding:0 16px}
+.promo .in{background:var(--mostarda);border-radius:22px;padding:18px 20px;display:grid;gap:12px;color:var(--verde)}
+.promo .selo{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.promo h2{margin:2px 0 0;font:900 clamp(26px,5vw,34px)/1.05 Fraunces,Georgia,serif}
+.promo .sub{margin:0;font-size:14px;font-weight:600}
+.promo ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+.promo li{background:#fbf5e4;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.promo li span{font-size:14px;font-weight:600;color:var(--tinta)}
+.promo li div{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
+.promo li s{font-size:12px;color:var(--suave)}
+.promo li b{font:900 22px/1 Fraunces,Georgia,serif;color:var(--verde)}
+.promo .obs{margin:0;font-size:13px;font-weight:500}
+</style>
+<section class="promo" id="promo" hidden aria-labelledby="promo-t">
+  <div class="in">
+    <div>
+      <span class="selo" id="promo-selo"></span>
+      <h2 id="promo-t"></h2>
+    </div>
+    <p class="sub" id="promo-sub"></p>
+    <ul id="promo-itens"></ul>
+    <p class="obs" id="promo-obs"></p>
+  </div>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:rgba(251,245,228,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--linha)}
+.bar .in{max-width:1240px;margin:0 auto;padding:12px 16px;display:grid;gap:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+#q{flex:1 1 240px;height:48px;border-radius:999px;border:2px solid var(--linha);background:#fff;color:var(--tinta);padding:0 18px;font-size:16px}
+#q::placeholder{color:#8a8f7f}
+#q:focus{border-color:var(--verde2);outline:none}
+#ord{height:48px;border-radius:999px;border:2px solid var(--linha);background:#fff;color:var(--tinta);padding:0 14px;font-size:15px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--linha);background:#fff;color:var(--verde);font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:var(--creme)}
+.chips small{font-weight:600;opacity:.7;margin-left:5px}
+.count{font-size:14px;color:var(--suave);font-weight:600}
+</style>
+<div class="bar">
+  <div class="in">
+    <div class="row">
+      <label for="q" style="position:absolute;left:-9999px">Buscar produto</label>
+      <input id="q" type="search" placeholder="Buscar produto, marca ou tamanho…" autocomplete="off">
+      <label for="ord" style="position:absolute;left:-9999px">Ordenar</label>
+      <select id="ord"><option value="az">Nome (A–Z)</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="qtd">Mais em estoque</option></select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+    <div class="count" id="count" aria-live="polite"></div>
+  </div>
+</div>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:18px 16px 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 0 rgba(36,65,43,.04)}
+.card h2{margin:0;font-size:16px;font-weight:700;line-height:1.3;color:var(--tinta);overflow-wrap:anywhere}
+.cat{font-size:13px;color:var(--suave);font-weight:500}
+.foot{margin-top:auto;padding-top:6px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price{font:900 26px/1 Fraunces,Georgia,serif;color:var(--verde);font-variant-numeric:tabular-nums}
+.qty{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;background:#e5f2e3;color:#24622f;white-space:nowrap}
+.qty.low{background:#fdecc8;color:var(--alerta)}
+.empty{padding:48px 0;text-align:center;color:var(--suave)}
+footer{background:var(--verde);color:#d9e3d4;font-size:13px}
+footer .in{max-width:1240px;margin:0 auto;padding:22px 16px 34px}
+</style>
+<main>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Nenhum produto com esse nome no estoque agora. Se quiser, peça para a loja logo abaixo.</p>
+</main>
+
+<style>
+.ask{background:var(--verde2);color:#fff}
+.ask .in{max-width:1240px;margin:0 auto;padding:30px 16px;display:grid;gap:10px}
+.ask h2{margin:0;font:900 26px/1.1 Fraunces,Georgia,serif;color:var(--mostarda)}
+.ask p{margin:0;color:#e6ede2;max-width:60ch}
+.ask form{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+#pedido{flex:1 1 240px;height:48px;border-radius:999px;border:0;background:#fff;color:var(--tinta);padding:0 18px;font-size:16px}
+#pedido::placeholder{color:#8a8f7f}
+.ask button{height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--mostarda);color:var(--verde);font-weight:800;font-size:16px;cursor:pointer}
+.ask button:disabled{opacity:.6;cursor:default}
+#pedido-msg{font-weight:700;min-height:1.5em}
+#pedido-msg.ok{color:#a7f0b4}#pedido-msg.err{color:#ffd27a}
+</style>
+<section class="ask" id="pedir" aria-labelledby="pedir-t">
+  <div class="in">
+    <h2 id="pedir-t">Não achou o que procurava?</h2>
+    <p>Peça o produto para a loja. O dono vê todos os pedidos e usa a lista para decidir o que comprar.</p>
+    <form id="f-pedido">
+      <label for="pedido" style="position:absolute;left:-9999px">Produto que você quer</label>
+      <input id="pedido" type="text" maxlength="80" placeholder="Ex.: pão integral, ração para gato…" autocomplete="off">
+      <input id="site" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <button type="submit" id="b-pedido">Pedir</button>
+    </form>
+    <p id="pedido-msg" role="status"></p>
+  </div>
+</section>
+
+<footer><div class="in">Minha Quitandinha CASOF. Dados do sistema da loja: preços e quantidades podem mudar a qualquer momento, confira na loja. As visitas e as buscas feitas aqui são contadas, sem identificar ninguém, para a loja saber o que os clientes procuram.</div></footer>
+
+<script src="items.js"></script>
+<script src="promo.js"></script>
+<script>
+(async () => {
+let ITEMS = window.ITEMS || [];
+try {
+  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 6000);
+  const r = await fetch('/api/estoque', { signal: ctl.signal });
+  clearTimeout(tm);
+  if (r.ok) {
+    const d = await r.json();
+    if (Array.isArray(d.itens) && d.itens.length) {
+      ITEMS = d.itens;
+      const dt = new Date(d.atualizado);
+      if (!isNaN(dt)) document.getElementById('quando').textContent = 'Estoque e preços atualizados em ' + dt.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + ', às ' + dt.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }) + '.';
+    }
+  }
+} catch (e) {}
+const CATS = ['Todos','Bebidas','Doces e biscoitos','Salgadinhos','Mercearia','Frios e laticínios','Congelados','Cervejas e destilados','Higiene e beleza','Limpeza e casa'];
+const brl = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const int = new Intl.NumberFormat('pt-BR');
+const esc = (s) => String(s).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = (s) => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ITEMS.forEach((it)=>{it.k = norm(it.n + ' ' + it.c);});
+const P = window.PROMO;
+if (P && new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }) <= P.ate) {
+  document.getElementById('promo-selo').textContent = P.selo;
+  document.getElementById('promo-t').textContent = P.titulo;
+  document.getElementById('promo-sub').textContent = P.sub;
+  document.getElementById('promo-itens').innerHTML = P.itens.map((x)=>`<li><span>${esc(x.n)}</span><div><s>${brl.format(x.de)}</s><b>${brl.format(x.por)}</b></div></li>`).join('');
+  document.getElementById('promo-obs').textContent = P.obs;
+  document.getElementById('promo').hidden = false;
+}
+let cat = 'Todos';
+const $ = (id) => document.getElementById(id);
+$('total').textContent = int.format(ITEMS.length) + ' produtos';
+const counts = {}; ITEMS.forEach((it)=>{counts[it.c]=(counts[it.c]||0)+1;});
+$('chips').innerHTML = CATS.filter((c)=>c==='Todos'||counts[c]).map((c)=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}<small>${int.format(c==='Todos'?ITEMS.length:counts[c])}</small></button>`).join('');
+function list(){
+  const q = norm($('q').value).trim().split(/\s+/).filter(Boolean);
+  let r = ITEMS.filter((it)=>(cat==='Todos'||it.c===cat) && q.every((w)=>it.k.includes(w)));
+  const o = $('ord').value;
+  if (o==='menor') r = r.slice().sort((a,b)=>a.p-b.p);
+  else if (o==='maior') r = r.slice().sort((a,b)=>b.p-a.p);
+  else if (o==='qtd') r = r.slice().sort((a,b)=>b.q-a.q);
+  return r;
+}
+function draw(){
+  const r = list();
+  $('grid').innerHTML = r.map((it)=>`<article class="card"><h2>${esc(it.n)}</h2><span class="cat">${esc(it.c)}</span><div class="foot"><span class="price">${brl.format(it.p)}</span><span class="qty${it.q<=2?' low':''}">${it.q<=2?(it.q===1?'Última unidade':'Últimas '+it.q+' unidades'):int.format(it.q)+' em estoque'}</span></div></article>`).join('');
+  $('empty').hidden = r.length>0;
+  if (!r.length && $('q').value.trim() && !$('pedido').dataset.typed) $('pedido').value = $('q').value.trim();
+  $('count').textContent = r.length===ITEMS.length ? `Mostrando todos os ${int.format(r.length)} produtos` : `${int.format(r.length)} de ${int.format(ITEMS.length)} produtos`;
+}
+$('chips').addEventListener('click',(e)=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#chips button').forEach((x)=>x.setAttribute('aria-pressed',String(x.dataset.c===cat)));draw();});
+let tBusca = null, ultimo = '';
+function registrar(){
+  clearTimeout(tBusca);
+  const termo = $('q').value.trim().replace(/\s+/g,' ').toLowerCase();
+  if (termo.length < 2 || norm(termo) === ultimo) return;
+  ultimo = norm(termo);
+  const n = ITEMS.filter((it)=>norm(termo).split(' ').every((w)=>it.k.includes(w))).length;
+  try { fetch('/api/buscas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({termo,resultados:n}),keepalive:true}).catch(()=>{}); } catch(e) {}
+}
+$('q').addEventListener('input',()=>{draw();clearTimeout(tBusca);tBusca=setTimeout(registrar,2000);});
+$('q').addEventListener('keydown',(e)=>{if(e.key==='Enter'){registrar();$('q').blur();}});
+$('q').addEventListener('blur',registrar);
+$('ord').addEventListener('change',draw);
+draw();
+try { if (!sessionStorage.getItem('q-visita')) { sessionStorage.setItem('q-visita','1'); fetch('/api/acessos',{method:'POST',keepalive:true}).catch(()=>{}); } } catch(e) { fetch('/api/acessos',{method:'POST',keepalive:true}).catch(()=>{}); }
+
+$('pedido').addEventListener('input', () => { $('pedido').dataset.typed = $('pedido').value ? '1' : ''; });
+
+$('f-pedido').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const txt = $('pedido').value.trim().replace(/\s+/g, ' ').slice(0, 80);
+  const msg = $('pedido-msg');
+  msg.className = '';
+  if (txt.length < 2) { msg.className = 'err'; msg.textContent = 'Escreva o nome do produto.'; return; }
+  $('b-pedido').disabled = true; msg.textContent = 'Enviando…';
+  try {
+    const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 10000);
+    const r = await fetch('/api/pedidos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ produto: txt, site: $('site').value }), signal: ctl.signal });
+    clearTimeout(tm);
+    if (!r.ok) throw new Error('falhou');
+    msg.className = 'ok'; msg.textContent = 'Pedido enviado: ' + txt + '. Obrigado!';
+    $('pedido').value = ''; $('pedido').dataset.typed = '';
+  } catch (err) {
+    msg.className = 'err'; msg.textContent = 'Não foi possível enviar agora. Tente de novo.';
+  } finally { $('b-pedido').disabled = false; }
+});
+})();
+</script>
+
+</body>
+</html>
