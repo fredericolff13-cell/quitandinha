@@ -43,25 +43,33 @@ h1 em{font-style:normal;color:var(--mostarda)}
 
 <style>
 .promo{max-width:1240px;margin:18px auto 0;padding:0 16px}
-.promo .in{background:var(--mostarda);border-radius:22px;padding:18px 20px;display:grid;gap:12px;color:var(--verde)}
-.promo .selo{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
-.promo h2{margin:2px 0 0;font:900 clamp(26px,5vw,34px)/1.05 Fraunces,Georgia,serif}
-.promo .sub{margin:0;font-size:14px;font-weight:600}
+.promo .in{position:relative;overflow:hidden;background:#1b3121;border:3px solid var(--mostarda);border-radius:24px;padding:22px 20px 18px;display:grid;gap:14px;color:#fff}
+.promo .topo{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.promo .badge{flex:none;width:104px;height:104px;border-radius:50%;background:#c2410c;color:#fff;display:grid;place-content:center;text-align:center;font:900 30px/.9 Fraunces,Georgia,serif;transform:rotate(-8deg);box-shadow:0 0 0 5px #1b3121,0 0 0 8px var(--mostarda)}
+.promo .badge small{display:block;font:700 13px/1 "DM Sans",sans-serif;letter-spacing:2px;margin-top:4px}
+.promo .tt{flex:1 1 240px;display:grid;gap:4px}
+.promo .selo{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mostarda)}
+.promo h2{margin:0;font:900 clamp(28px,6vw,42px)/1.02 Fraunces,Georgia,serif;color:#fff}
+.promo .sub{margin:0;font-size:15px;font-weight:700;color:var(--creme)}
 .promo ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
-.promo li{background:#fbf5e4;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.promo li span{font-size:14px;font-weight:600;color:var(--tinta)}
-.promo li div{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}
+.promo li{background:var(--creme2);border-radius:16px;padding:10px 12px 10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.promo li span{font-size:14px;font-weight:700;color:var(--tinta)}
+.promo li div{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap;gap:2px}
 .promo li s{font-size:12px;color:var(--suave)}
-.promo li b{font:900 22px/1 Fraunces,Georgia,serif;color:var(--verde)}
-.promo .obs{margin:0;font-size:13px;font-weight:500}
+.promo li b{font:900 24px/1 Fraunces,Georgia,serif;color:var(--verde)}
+.promo li em{font-style:normal;font-size:11px;font-weight:800;background:#c2410c;color:#fff;border-radius:999px;padding:2px 8px}
+.promo .obs{margin:0;font-size:13px;font-weight:600;color:var(--mostarda)}
 </style>
 <section class="promo" id="promo" hidden aria-labelledby="promo-t">
   <div class="in">
-    <div>
-      <span class="selo" id="promo-selo"></span>
-      <h2 id="promo-t"></h2>
+    <div class="topo">
+      <div class="badge" id="promo-badge"></div>
+      <div class="tt">
+        <span class="selo" id="promo-selo"></span>
+        <h2 id="promo-t"></h2>
+        <p class="sub" id="promo-sub"></p>
+      </div>
     </div>
-    <p class="sub" id="promo-sub"></p>
     <ul id="promo-itens"></ul>
     <p class="obs" id="promo-obs"></p>
   </div>
@@ -172,7 +180,9 @@ if (P && new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' 
   document.getElementById('promo-selo').textContent = P.selo;
   document.getElementById('promo-t').textContent = P.titulo;
   document.getElementById('promo-sub').textContent = P.sub;
-  document.getElementById('promo-itens').innerHTML = P.itens.map((x)=>`<li><span>${esc(x.n)}</span><div><s>${brl.format(x.de)}</s><b>${brl.format(x.por)}</b></div></li>`).join('');
+  const bd = String(P.badge || '').split(' ');
+  document.getElementById('promo-badge').innerHTML = esc(bd[0] || '') + '<small>' + esc(bd.slice(1).join(' ')) + '</small>';
+  document.getElementById('promo-itens').innerHTML = P.itens.map((x)=>`<li><span>${esc(x.n)}</span><div><em>-${Math.round((1 - x.por / x.de) * 100)}%</em><s>${brl.format(x.de)}</s><b>${brl.format(x.por)}</b></div></li>`).join('');
   document.getElementById('promo-obs').textContent = P.obs;
   document.getElementById('promo').hidden = false;
 }
