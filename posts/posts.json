@@ -1,0 +1,882 @@
+[
+ {
+  "arquivo": "Main.dc.html",
+  "dia": "23/12",
+  "turno": "manhã",
+  "tema": "verde",
+  "selo": "Faltam 2 dias pro Natal",
+  "chamada": "Sem fila. Sem trânsito. Sem estresse.",
+  "titulo": "A sobremesa da ceia está do lado da sua casa.",
+  "extra": null,
+  "legenda": "🎄 Faltam 2 dias pro Natal! Leite condensado, creme de leite, coco ralado e Nutella pra sobremesa da ceia, sem fila e do lado da sua casa. Aberto 24h. 👉 mercadinho-casof.vercel.app",
+  "produtos": [
+   [
+    "Leite condensado Moça 395 g",
+    "leite condensado moca"
+   ],
+   [
+    "Creme de leite Piracanjuba",
+    "creme leite piracanjuba"
+   ],
+   [
+    "Coco ralado Sococo 100 g",
+    "coco ralado sococo 100g"
+   ],
+   [
+    "Nutella 140 g",
+    "nutella"
+   ],
+   [
+    "Leite condensado Italac 395 g",
+    "leite condensado italac"
+   ],
+   [
+    "Mel BalacoBrabo 280 g",
+    "mel balacobrabo bisnaga"
+   ],
+   [
+    "Geleia Predilecta morango",
+    "geleia predilecta morango"
+   ],
+   [
+    "Fermento Dona Benta 100 g",
+    "fermento po dona benta"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-23-12-noite.dc.html",
+  "dia": "23/12",
+  "turno": "noite",
+  "tema": "vermelho",
+  "selo": "Lista de última hora",
+  "chamada": "Esqueceu alguma coisa? A gente tá aqui.",
+  "titulo": "O que falta na sua ceia está a 2 minutos de casa.",
+  "extra": null,
+  "legenda": "🎄 Faltou o milho, a ervilha ou o papel alumínio pra preparar a ceia? Nada de enfrentar fila de supermercado: a Minha Quitandinha fica aqui do lado e está aberta 24h. 👉 mercadinho-casof.vercel.app",
+  "produtos": [
+   [
+    "Milho verde Quero 170 g",
+    "milho verde quero"
+   ],
+   [
+    "Ervilha Predilecta",
+    "ervilha predilecta"
+   ],
+   [
+    "Folha de alumínio",
+    "folha aluminio"
+   ],
+   [
+    "Filme PVC 30 m",
+    "filme pvc"
+   ],
+   [
+    "Molho de tomate Heinz 240 g",
+    "molho tomate heinz"
+   ],
+   [
+    "Óleo de soja 900 ml",
+    "oleo soja"
+   ],
+   [
+    "Papel toalha (2 rolos)",
+    "papel toalha"
+   ],
+   [
+    "Sal marinho Lebre 1 kg",
+    "sal marinho lebre"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-24-12-manha.dc.html",
+  "dia": "24/12",
+  "turno": "manhã",
+  "tema": "creme",
+  "selo": "Véspera de Natal",
+  "chamada": "Supermercado lotado? Aqui não.",
+  "titulo": "Bebida gelada pra ceia, do lado de casa e sem fila.",
+  "extra": null,
+  "legenda": "🥤 Véspera de Natal e o mercado tá aquela loucura? Passa aqui do lado: refrigerante e suco pra ceia, sem fila e sem estacionamento lotado. Aberto 24h! 👉 mercadinho-casof.vercel.app",
+  "produtos": [
+   [
+    "Coca-Cola 2 L",
+    "coca cola 2l -sa -zero"
+   ],
+   [
+    "Guaraná Antarctica Zero 1,5 L",
+    "guarana antartica zero"
+   ],
+   [
+    "Sprite Lemon Fresh 1,5 L",
+    "lemon fresh sprite"
+   ],
+   [
+    "Suco Del Valle 1 L",
+    "del valle nectar 1l"
+   ],
+   [
+    "Coca-Cola sem açúcar 2 L",
+    "coca cola 2l sa"
+   ],
+   [
+    "Fanta Uva lata 350 ml",
+    "fanta uva lata"
+   ],
+   [
+    "Suco Del Valle uva 290 ml",
+    "del valle uva 290"
+   ],
+   [
+    "Sprite lata 350 ml",
+    "refrigerante sprite lata"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-24-12-noite.dc.html",
+  "dia": "24/12",
+  "turno": "noite",
+  "tema": "noite",
+  "selo": "Aberto 24h, inclusive hoje",
+  "chamada": "Acabou a bebida no meio da ceia?",
+  "titulo": "Em 5 minutos você volta pra mesa.",
+  "extra": "alc",
+  "legenda": "🌟 A ceia tá rolando e a bebida acabou? Relaxa: a Minha Quitandinha está aberta agora, do lado da sua casa. Vai e volta antes da sobremesa! 🍻 Venda proibida para menores de 18. Se beber, não dirija.",
+  "produtos": [
+   [
+    "Heineken lata 350 ml",
+    "heineken lata 350ml"
+   ],
+   [
+    "Stella Artois Pure Gold 330 ml",
+    "stella artois pure gold"
+   ],
+   [
+    "Heineken 0.0%",
+    "heineken alcool"
+   ],
+   [
+    "Coca-Cola lata 350 ml",
+    "coca cola 350ml -sa -zero -triple"
+   ],
+   [
+    "Heineken long neck 330 ml",
+    "heineken long neck"
+   ],
+   [
+    "Budweiser 350 ml",
+    "budweiser"
+   ],
+   [
+    "Spaten puro malte 350 ml",
+    "spaten"
+   ],
+   [
+    "Stella Artois 330 ml",
+    "cerveja stella artois 330ml"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-25-12-manha.dc.html",
+  "dia": "25/12",
+  "turno": "manhã",
+  "tema": "verde",
+  "selo": "Feliz Natal!",
+  "chamada": "Feliz Natal, Vila Militar!",
+  "titulo": "Café da manhã de Natal sem sair do bairro.",
+  "extra": null,
+  "legenda": "🎅 Feliz Natal, vizinhos! Hoje a Minha Quitandinha também está aberta. Pão de queijo quentinho no forno, café passado e a família reunida. ☕ 👉 mercadinho-casof.vercel.app",
+  "produtos": [
+   [
+    "Pão de queijo 1 kg",
+    "pao queijo 1kg"
+   ],
+   [
+    "Café Pilão 250 g",
+    "cafe pilao torrado"
+   ],
+   [
+    "Requeijão Vigor 200 g",
+    "requeijao vigor"
+   ],
+   [
+    "Leite integral 1 L",
+    "leite uht integral"
+   ],
+   [
+    "Pão de forma Pullman 480 g",
+    "pao forma pullman"
+   ],
+   [
+    "Torrada Bauducco 142 g",
+    "torrada bauducco"
+   ],
+   [
+    "Manteiga Frimesa 200 g",
+    "manteiga frimesa"
+   ],
+   [
+    "Queijo mussarela 150 g",
+    "queijo mussarela 150g"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-25-12-tarde.dc.html",
+  "dia": "25/12",
+  "turno": "tarde",
+  "tema": "vermelho",
+  "selo": "Dia de Natal",
+  "chamada": "O presente veio sem pilha?",
+  "titulo": "O brinquedo chegou. A pilha a gente tem.",
+  "extra": null,
+  "legenda": "🎁 Abriu o presente e… cadê a pilha? 😅 Não deixa a criançada esperando: tem pilha AA e AAA aqui do lado, aberto 24h. E ainda dá pra levar um chocolate pra quem ficou sem lembrancinha!",
+  "produtos": [
+   [
+    "Pilha Panasonic AA (2 un.)",
+    "pilha panasonic aa"
+   ],
+   [
+    "Pilha Panasonic AAA (2 un.)",
+    "pilha panasonic aaa"
+   ],
+   [
+    "Kinder Joy 40 g",
+    "kinder joy"
+   ],
+   [
+    "Chocolates Favoritos Lacta 250 g",
+    "favoritos lacta"
+   ],
+   [
+    "Kit Kat ao leite",
+    "kit kat leite"
+   ],
+   [
+    "Bis Original 16 un.",
+    "bis original 16un"
+   ],
+   [
+    "Chocolate Lacta Oreo 90 g",
+    "chocolate lacta oreo"
+   ],
+   [
+    "Sonho de Valsa 98 g",
+    "sonho valsa 98gr"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-26-12-manha.dc.html",
+  "dia": "26/12",
+  "turno": "manhã",
+  "tema": "creme",
+  "selo": "Pós-Natal",
+  "chamada": "A ceia foi boa? A gente imagina.",
+  "titulo": "Hidratação de ressaca, a 2 minutos da sua cama.",
+  "extra": null,
+  "legenda": "💧 Dia seguinte ao Natal pedindo água, isotônico e sofá? Nem precisa trocar de roupa: a Minha Quitandinha fica do lado da sua casa e está aberta 24h.",
+  "produtos": [
+   [
+    "Água mineral 500 ml",
+    "agua mineral sem gas 500ml"
+   ],
+   [
+    "Água com gás Crystal 500 ml",
+    "agua com gas crystal 500ml"
+   ],
+   [
+    "Powerade 500 ml",
+    "powerade"
+   ],
+   [
+    "Coca-Cola Triple Zero lata",
+    "triple zero"
+   ],
+   [
+    "Água Petrópolis 1,5 L",
+    "agua petropolis"
+   ],
+   [
+    "Água de coco Kerococo",
+    "agua coco kerococo"
+   ],
+   [
+    "Sprite Refresh 510 ml",
+    "sprite refresh"
+   ],
+   [
+    "Isotônico Powerade uva",
+    "powerade uva"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-26-12-tarde.dc.html",
+  "dia": "26/12",
+  "turno": "tarde",
+  "tema": "verde",
+  "selo": "Sábado de churrasco",
+  "chamada": "Churrasco no sábado? Tá com 10% OFF.",
+  "titulo": "O kit do churrasco está do lado da sua casa.",
+  "extra": "promo",
+  "legenda": "🔥 Sábado pede churrasco! Carvão, pão de alho, acendedor e hambúrguer com 10% de desconto, enquanto durar o estoque. Garanta o seu kit aqui do lado! 👉 mercadinho-casof.vercel.app",
+  "produtos": [
+   [
+    "Carvão briquete",
+    "carvao briqyete"
+   ],
+   [
+    "Pão de alho Maturatta",
+    "pao alho maturatta"
+   ],
+   [
+    "Gel acendedor Zulu",
+    "gel acendedor zulu"
+   ],
+   [
+    "Hambúrguer Aurora Premium",
+    "hamburguer aurora premium"
+   ],
+   [
+    "Sal grosso Lebre 1 kg",
+    "sal grosso"
+   ],
+   [
+    "Espetinhos de bambu",
+    "espetinhos bambu"
+   ],
+   [
+    "Linguiça Seara toscana 600 g",
+    "linguica seara toscana"
+   ],
+   [
+    "Acendedor Fogo Prático",
+    "acendedor fogo pratico"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-27-12-manha.dc.html",
+  "dia": "27/12",
+  "turno": "manhã",
+  "tema": "mostarda",
+  "selo": "Domingo preguiçoso",
+  "chamada": "Domingo é dia de não cozinhar.",
+  "titulo": "O almoço está pronto a 2 minutos de casa.",
+  "extra": null,
+  "legenda": "😴 Domingo, calor e zero vontade de cozinhar? Lasanha, pizza e pratos prontos esperando por você aqui do lado. É só esquentar e pronto!",
+  "produtos": [
+   [
+    "Lasanha Seara bolonhesa 350 g",
+    "lasanha seara"
+   ],
+   [
+    "Meu Menu Perdigão carne c/ arroz",
+    "meu menu perdigao carne"
+   ],
+   [
+    "Pizza Seara portuguesa",
+    "pizza portuguesa seara"
+   ],
+   [
+    "Hotbowls macarrão c/ almôndega",
+    "hotbowls"
+   ],
+   [
+    "Pizza Seara mussarela",
+    "pizza seara mussarela"
+   ],
+   [
+    "Meu Menu Perdigão fettuccine",
+    "meu menu perdigao fettuccine"
+   ],
+   [
+    "Tirinhas de frango Aurora",
+    "tirinhas frango aurora"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-27-12-noite.dc.html",
+  "dia": "27/12",
+  "turno": "noite",
+  "tema": "noite",
+  "selo": "Domingo de filme",
+  "chamada": "Sessão de cinema em casa hoje?",
+  "titulo": "A pipoca é aqui do lado.",
+  "extra": null,
+  "legenda": "🍿 Domingo à noite é dia de filme! Pipoca, Doritos, Pringles e refri gelado sem sair do bairro. A Minha Quitandinha está aberta 24h.",
+  "produtos": [
+   [
+    "Pipoca micro-ondas Yoki",
+    "pipoca yoki"
+   ],
+   [
+    "Doritos 75 g",
+    "doritos 75g"
+   ],
+   [
+    "Pringles 109 g",
+    "pringles"
+   ],
+   [
+    "Coca-Cola lata 350 ml",
+    "coca cola 350ml -sa -zero -triple"
+   ],
+   [
+    "Doritos Sweet Chili 75 g",
+    "doritos sweet chili"
+   ],
+   [
+    "Pringles queijo 109 g",
+    "pringles queijo"
+   ],
+   [
+    "Cebolitos 91 g",
+    "cebolitos"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-28-12-manha.dc.html",
+  "dia": "28/12",
+  "turno": "manhã",
+  "tema": "creme",
+  "selo": "Segunda-feira",
+  "chamada": "Café da manhã às 6h, às 22h ou às 3h.",
+  "titulo": "Não perca tempo com fila: o café da manhã está aqui do lado.",
+  "extra": null,
+  "legenda": "☕ Acabou o pão, o café ou o leite? A Minha Quitandinha abre 24h, então o café da manhã está garantido a qualquer hora, do lado da sua casa.",
+  "produtos": [
+   [
+    "Pão de forma Pullman 480 g",
+    "pao forma pullman"
+   ],
+   [
+    "Manteiga Serramar 200 g",
+    "manteiga serramar"
+   ],
+   [
+    "Café Pilão 250 g",
+    "cafe pilao torrado"
+   ],
+   [
+    "Leite integral 1 L",
+    "leite uht integral"
+   ],
+   [
+    "Torrada Bauducco 142 g",
+    "torrada bauducco"
+   ],
+   [
+    "Manteiga Frimesa 200 g",
+    "manteiga frimesa"
+   ],
+   [
+    "Queijo mussarela 150 g",
+    "queijo mussarela 150g"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-28-12-tarde.dc.html",
+  "dia": "28/12",
+  "turno": "tarde",
+  "tema": "vermelho",
+  "selo": "Bateu a fome?",
+  "chamada": "Lanche pronto em 3 minutos.",
+  "titulo": "A fome da tarde se resolve aqui do lado.",
+  "extra": null,
+  "legenda": "🍔 Aquela fome do meio da tarde? Sanduíche Faroeste no micro-ondas e pronto: 3 minutos e tá na mão. Tudo aqui do lado, aberto 24h.",
+  "produtos": [
+   [
+    "Faroeste X-Bacon Aurora",
+    "faroeste x bacon"
+   ],
+   [
+    "Faroeste X-Burger Aurora",
+    "faroeste burger burguer"
+   ],
+   [
+    "Cup Noodles",
+    "cup noodles"
+   ],
+   [
+    "Sprite Refresh 510 ml",
+    "sprite refresh"
+   ],
+   [
+    "Faroeste X-Frango Aurora",
+    "faroeste frango"
+   ],
+   [
+    "Faroeste Cheddar Aurora",
+    "faroeste cheddar"
+   ],
+   [
+    "Nissin Lámen galinha caipira",
+    "nissin lamen galinha"
+   ],
+   [
+    "Fanta Uva lata 350 ml",
+    "fanta uva lata"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-29-12-manha.dc.html",
+  "dia": "29/12",
+  "turno": "manhã",
+  "tema": "noite",
+  "selo": "Faltam 2 dias pro Réveillon",
+  "chamada": "Comece a gelar a virada desde já.",
+  "titulo": "Garanta a gelada da virada antes da correria.",
+  "extra": "alc",
+  "legenda": "🥂 Faltam 2 dias pro Réveillon! Garanta a cerveja e os drinks da virada sem fila e sem correria, aqui do lado de casa. Venda proibida para menores de 18. Se beber, não dirija.",
+  "produtos": [
+   [
+    "Heineken lata 350 ml",
+    "heineken lata 350ml"
+   ],
+   [
+    "Brahma Duplo Malte 269 ml",
+    "brahma duplo malte"
+   ],
+   [
+    "Skol Beats 269 ml",
+    "skol beats"
+   ],
+   [
+    "Absolut Vodka Sprite 269 ml",
+    "absolut"
+   ],
+   [
+    "Heineken long neck 330 ml",
+    "heineken long neck"
+   ],
+   [
+    "Budweiser 350 ml",
+    "budweiser"
+   ],
+   [
+    "Spaten puro malte 350 ml",
+    "spaten"
+   ],
+   [
+    "Stella Artois 330 ml",
+    "cerveja stella artois 330ml"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-29-12-tarde.dc.html",
+  "dia": "29/12",
+  "turno": "tarde",
+  "tema": "verde",
+  "selo": "Visita de última hora?",
+  "chamada": "Chegou visita sem avisar?",
+  "titulo": "Tábua de frios pronta em 10 minutos.",
+  "extra": null,
+  "legenda": "🧀 Fim de ano é visita chegando a toda hora! Queijo, presunto, mortadela e torrada pra montar uma tabuinha rapidinho. Tudo aqui do lado, aberto 24h.",
+  "produtos": [
+   [
+    "Queijo mussarela 150 g",
+    "queijo mussarela 150g"
+   ],
+   [
+    "Presunto cozido 180 g",
+    "presunto cozido"
+   ],
+   [
+    "Mortadela Seara 180 g",
+    "mortadela seara"
+   ],
+   [
+    "Torrada Bauducco 142 g",
+    "torrada bauducco"
+   ],
+   [
+    "Queijo parmesão ralado 50 g",
+    "queijo parmesao ralado"
+   ],
+   [
+    "Requeijão Vigor 200 g",
+    "requeijao vigor"
+   ],
+   [
+    "Pão de forma Pullman 480 g",
+    "pao forma pullman"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-30-12-manha.dc.html",
+  "dia": "30/12",
+  "turno": "manhã",
+  "tema": "mostarda",
+  "selo": "Véspera da véspera",
+  "chamada": "Fuja da fila do supermercado no dia 31.",
+  "titulo": "Garanta hoje o que vai pra mesa da virada.",
+  "extra": null,
+  "legenda": "📝 Amanhã o supermercado vai estar lotado. Que tal adiantar hoje? Tudo pra mesa da virada aqui do lado da sua casa, sem fila e aberto 24h.",
+  "produtos": [
+   [
+    "Lasanha Seara bolonhesa 350 g",
+    "lasanha seara"
+   ],
+   [
+    "Sal grosso Lebre 1 kg",
+    "sal grosso"
+   ],
+   [
+    "Milho verde Quero 170 g",
+    "milho verde quero"
+   ],
+   [
+    "Coca-Cola 2 L",
+    "coca cola 2l -sa -zero"
+   ],
+   [
+    "Molho de tomate Heinz 240 g",
+    "molho tomate heinz"
+   ],
+   [
+    "Óleo de soja 900 ml",
+    "oleo soja"
+   ],
+   [
+    "Papel toalha (2 rolos)",
+    "papel toalha"
+   ],
+   [
+    "Sal marinho Lebre 1 kg",
+    "sal marinho lebre"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-30-12-tarde.dc.html",
+  "dia": "30/12",
+  "turno": "tarde",
+  "tema": "vermelho",
+  "selo": "Doce da virada",
+  "chamada": "Sobremesa da virada sem sair do bairro.",
+  "titulo": "O pudim, o pavê e o brigadeiro começam aqui.",
+  "extra": null,
+  "legenda": "🍮 Pudim, pavê, brigadeiro, beijinho… a sobremesa da virada começa aqui! Leite condensado, creme de leite e coco ralado do lado da sua casa.",
+  "produtos": [
+   [
+    "Leite condensado Moça 395 g",
+    "leite condensado moca"
+   ],
+   [
+    "Creme de leite Piracanjuba",
+    "creme leite piracanjuba"
+   ],
+   [
+    "Coco ralado Sococo 100 g",
+    "coco ralado sococo 100g"
+   ],
+   [
+    "Nutella 140 g",
+    "nutella"
+   ],
+   [
+    "Leite condensado Italac 395 g",
+    "leite condensado italac"
+   ],
+   [
+    "Mel BalacoBrabo 280 g",
+    "mel balacobrabo bisnaga"
+   ],
+   [
+    "Geleia Predilecta morango",
+    "geleia predilecta morango"
+   ],
+   [
+    "Fermento Dona Benta 100 g",
+    "fermento po dona benta"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-31-12-manha.dc.html",
+  "dia": "31/12",
+  "turno": "manhã",
+  "tema": "noite",
+  "selo": "É hoje!",
+  "chamada": "Último dia do ano.",
+  "titulo": "Fila? Só se for a da contagem regressiva.",
+  "extra": "alc",
+  "legenda": "🎆 É hoje! Último dia do ano e você não precisa passar o dia em fila. Refri, suco e cerveja gelada aqui do lado. Venda proibida para menores de 18. Se beber, não dirija.",
+  "produtos": [
+   [
+    "Coca-Cola 2 L",
+    "coca cola 2l -sa -zero"
+   ],
+   [
+    "Stella Artois Pure Gold 330 ml",
+    "stella artois pure gold"
+   ],
+   [
+    "Heineken lata 350 ml",
+    "heineken lata 350ml"
+   ],
+   [
+    "Suco Del Valle 1 L",
+    "del valle nectar 1l"
+   ],
+   [
+    "Coca-Cola sem açúcar 2 L",
+    "coca cola 2l sa"
+   ],
+   [
+    "Fanta Uva lata 350 ml",
+    "fanta uva lata"
+   ],
+   [
+    "Suco Del Valle uva 290 ml",
+    "del valle uva 290"
+   ],
+   [
+    "Sprite lata 350 ml",
+    "refrigerante sprite lata"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-31-12-noite.dc.html",
+  "dia": "31/12",
+  "turno": "noite",
+  "tema": "noite",
+  "selo": "Aberto 24h, até na virada",
+  "chamada": "Acabou a cerveja antes da meia-noite?",
+  "titulo": "A gente está aberto. Dá tempo!",
+  "extra": "alc",
+  "legenda": "⏰ 23h e a cerveja acabou? Calma: a Minha Quitandinha está aberta, do lado da sua casa. Dá tempo de voltar antes da contagem! 🥂 Venda proibida para menores de 18. Se beber, não dirija.",
+  "produtos": [
+   [
+    "Heineken lata 350 ml",
+    "heineken lata 350ml"
+   ],
+   [
+    "Brahma lata 350 ml",
+    "cerveja brahma lata 350ml"
+   ],
+   [
+    "Heineken 0.0%",
+    "heineken alcool"
+   ],
+   [
+    "Água com gás Crystal 500 ml",
+    "agua com gas crystal 500ml"
+   ],
+   [
+    "Heineken long neck 330 ml",
+    "heineken long neck"
+   ],
+   [
+    "Budweiser 350 ml",
+    "budweiser"
+   ],
+   [
+    "Spaten puro malte 350 ml",
+    "spaten"
+   ],
+   [
+    "Stella Artois 330 ml",
+    "cerveja stella artois 330ml"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-01-01-manha.dc.html",
+  "dia": "01/01",
+  "turno": "manhã",
+  "tema": "creme",
+  "selo": "Feliz 2027!",
+  "chamada": "Feliz Ano Novo, vizinhos!",
+  "titulo": "2027 começou e a Quitandinha continua aberta pra você.",
+  "extra": null,
+  "legenda": "✨ Feliz 2027! Obrigado por escolher a Minha Quitandinha em 2026. Hoje também estamos abertos: água, isotônico, pão de queijo e café pra começar o ano bem.",
+  "produtos": [
+   [
+    "Água mineral 500 ml",
+    "agua mineral sem gas 500ml"
+   ],
+   [
+    "Powerade 500 ml",
+    "powerade"
+   ],
+   [
+    "Pão de queijo 1 kg",
+    "pao queijo 1kg"
+   ],
+   [
+    "Café Pilão 250 g",
+    "cafe pilao torrado"
+   ],
+   [
+    "Água Petrópolis 1,5 L",
+    "agua petropolis"
+   ],
+   [
+    "Água de coco Kerococo",
+    "agua coco kerococo"
+   ],
+   [
+    "Sprite Refresh 510 ml",
+    "sprite refresh"
+   ],
+   [
+    "Isotônico Powerade uva",
+    "powerade uva"
+   ]
+  ]
+ },
+ {
+  "arquivo": "Post-01-01-tarde.dc.html",
+  "dia": "01/01",
+  "turno": "tarde",
+  "tema": "verde",
+  "selo": "Primeiro almoço do ano",
+  "chamada": "Hambúrguer e pão de alho seguem com 10% OFF.",
+  "titulo": "Churrasco ou prato pronto, tudo aqui do lado.",
+  "extra": null,
+  "legenda": "🍖 Primeiro almoço de 2027! Churrasco com 10% OFF nos itens da promoção ou pizza e lasanha prontinhas. Tudo do lado da sua casa, aberto 24h.",
+  "produtos": [
+   [
+    "Hambúrguer Aurora Premium",
+    "hamburguer aurora premium"
+   ],
+   [
+    "Pão de alho Maturatta",
+    "pao alho maturatta"
+   ],
+   [
+    "Pizza Seara mussarela",
+    "pizza seara mussarela"
+   ],
+   [
+    "Coca-Cola 2 L",
+    "coca cola 2l -sa -zero"
+   ],
+   [
+    "Lasanha Seara bolonhesa 350 g",
+    "lasanha seara"
+   ],
+   [
+    "Meu Menu Perdigão fettuccine",
+    "meu menu perdigao fettuccine"
+   ],
+   [
+    "Tirinhas de frango Aurora",
+    "tirinhas frango aurora"
+   ]
+  ]
+ }
+]
