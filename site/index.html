@@ -60,6 +60,17 @@ h1 em{font-style:normal;color:var(--mostarda)}
 .promo li em{font-style:normal;font-size:11px;font-weight:800;background:#c2410c;color:#fff;border-radius:999px;padding:2px 8px}
 .promo .obs{margin:0;font-size:13px;font-weight:600;color:var(--mostarda)}
 </style>
+<section class="promo" id="dest" hidden aria-labelledby="dest-t">
+  <div class="in">
+    <div class="tt">
+      <span class="selo" id="dest-selo"></span>
+      <h2 id="dest-t"></h2>
+      <p class="sub" id="dest-sub"></p>
+    </div>
+    <ul id="dest-itens"></ul>
+    <p class="obs" id="dest-obs"></p>
+  </div>
+</section>
 <section class="promo" id="promo" hidden aria-labelledby="promo-t">
   <div class="in">
     <div class="topo">
@@ -200,6 +211,18 @@ ITEMS.forEach((it)=>{it.k = norm(it.n + ' ' + it.c);});
 const soCod = (s) => String(s||'').replace(/\D/g,'').replace(/^0+/,'');
 const ehCod = (s) => /^\s*\d{6,14}\s*$/.test(String(s||''));
 const porCod = (s) => { const c = soCod(s); return ITEMS.filter((it)=>String(it.b||'').split(' ').includes(c)); };
+const D = window.DESTAQUE;
+if (D && new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }) <= D.ate) {
+  const lis = D.itens.map((x)=>{ const it = String(x.b).split(' ').map((c)=>porCod(c).find((i)=>i.q>0)).find(Boolean); return it ? `<li><span>${esc(x.n)}</span><div><b>${brl.format(it.p)}</b></div></li>` : ''; }).filter(Boolean);
+  if (lis.length) {
+    document.getElementById('dest-selo').textContent = D.selo;
+    document.getElementById('dest-t').textContent = D.titulo;
+    document.getElementById('dest-sub').textContent = D.sub;
+    document.getElementById('dest-itens').innerHTML = lis.join('');
+    document.getElementById('dest-obs').textContent = D.obs;
+    document.getElementById('dest').hidden = false;
+  }
+}
 const P = window.PROMO;
 if (P && new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }) <= P.ate) {
   document.getElementById('promo-selo').textContent = P.selo;
