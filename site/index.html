@@ -74,20 +74,6 @@ h1 em{font-style:normal;color:var(--mostarda)}
     <p class="obs" id="promo-obs"></p>
   </div>
 </section>
-<section class="promo" id="promo2" hidden aria-labelledby="promo2-t">
-  <div class="in">
-    <div class="topo">
-      <div class="badge" id="promo2-badge"></div>
-      <div class="tt">
-        <span class="selo" id="promo2-selo"></span>
-        <h2 id="promo2-t"></h2>
-        <p class="sub" id="promo2-sub"></p>
-      </div>
-    </div>
-    <ul id="promo2-itens"></ul>
-    <p class="obs" id="promo2-obs"></p>
-  </div>
-</section>
 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:rgba(251,245,228,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--linha)}
@@ -214,20 +200,17 @@ ITEMS.forEach((it)=>{it.k = norm(it.n + ' ' + it.c);});
 const soCod = (s) => String(s||'').replace(/\D/g,'').replace(/^0+/,'');
 const ehCod = (s) => /^\s*\d{6,14}\s*$/.test(String(s||''));
 const porCod = (s) => { const c = soCod(s); return ITEMS.filter((it)=>String(it.b||'').split(' ').includes(c)); };
-const hojeBR = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
-function mostraPromo(P, id) {
-  if (!P || hojeBR > P.ate || (P.de_dia && hojeBR < P.de_dia)) return;
-  document.getElementById(id + '-selo').textContent = P.selo;
-  document.getElementById(id + '-t').textContent = P.titulo;
-  document.getElementById(id + '-sub').textContent = P.sub;
+const P = window.PROMO;
+if (P && new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }) <= P.ate) {
+  document.getElementById('promo-selo').textContent = P.selo;
+  document.getElementById('promo-t').textContent = P.titulo;
+  document.getElementById('promo-sub').textContent = P.sub;
   const bd = String(P.badge || '').split(' ');
-  document.getElementById(id + '-badge').innerHTML = esc(bd[0] || '') + '<small>' + esc(bd.slice(1).join(' ')) + '</small>';
-  document.getElementById(id + '-itens').innerHTML = P.itens.map((x)=>`<li><span>${esc(x.n)}</span><div><em>-${Math.round((1 - x.por / x.de) * 100)}%</em><s>${brl.format(x.de)}</s><b>${brl.format(x.por)}</b></div></li>`).join('');
-  document.getElementById(id + '-obs').textContent = P.obs;
-  document.getElementById(id).hidden = false;
+  document.getElementById('promo-badge').innerHTML = esc(bd[0] || '') + '<small>' + esc(bd.slice(1).join(' ')) + '</small>';
+  document.getElementById('promo-itens').innerHTML = P.itens.map((x)=>`<li><span>${esc(x.n)}</span><div><em>-${Math.round((1 - x.por / x.de) * 100)}%</em><s>${brl.format(x.de)}</s><b>${brl.format(x.por)}</b></div></li>`).join('');
+  document.getElementById('promo-obs').textContent = P.obs;
+  document.getElementById('promo').hidden = false;
 }
-mostraPromo(window.PROMO_NATAL, 'promo');
-mostraPromo(window.PROMO, 'promo2');
 let cat = 'Todos';
 const $ = (id) => document.getElementById(id);
 $('total').textContent = int.format(ITEMS.length) + ' produtos';
